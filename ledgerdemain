@@ -1,0 +1,8 @@
+#!/bin/sh
+# One command, one subcommand per diagnostic.
+H="$(dirname "$(readlink -f "$0")")"
+case "$1" in
+  review) shift; exec python3 "$H/review-ledger/review_ledger.py" "$@" ;;
+  route)  shift; exec python3 "$H/jev-router/jev-router.py" "$@" ;;
+  *) echo "usage: ledgerdemain review <run|finding|greptile|report> ... | route <on|off|status|test>" >&2; exit 2 ;;
+esac

@@ -10,7 +10,7 @@ per real bug, whether your reviewer is a bargain or a very confident random numb
 
 - `review-ledger/`: records every code review (Claude Code's own, the PR review toolkit,
   Greptile), with tokens, model, effort, findings, and whether each finding was real.
-  Divides one by the other. Arrives shortly, once it stops failing its own tests.
+  Divides one by the other. Its first ledger: one 446-commit PR, 28 reviews, 415 findings, about $296 of notional tokens. Ouch.
 - `jev-router/`: a hook that asks a classifier whether your prompt deserves the expensive
   model, and sends the small stuff to a cheaper one. Whether it saves more than it costs
   is the open question this repo exists to answer.
