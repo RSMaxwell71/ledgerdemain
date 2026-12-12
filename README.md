@@ -1,29 +1,35 @@
 # Ledgerdemain
 
-The sleight of hand that tells you where the tokens went. Cross-project diagnostics for
-Claude Code: what work costs, what it finds, and whether routing it elsewhere pays.
+A man spends good money on AI code reviews, then builds an AI tool to find out whether
+the AI code reviews were worth the money. This is that tool. The irony is not lost on him.
 
-## What lives here
+It keeps a ledger of what each review cost and what it actually found, so you can learn,
+per real bug, whether your reviewer is a bargain or a very confident random number generator.
 
-| Folder | What it does |
-|---|---|
-| `review-ledger/` | Records every code review (internal and Greptile): tokens, model, effort, findings, verdicts, cost per real problem. Spec: `review-ledger/SPEC.md`. |
-| `jev-router/` | The Jev prompt classifier hook, `deepseek-run`, the route-* agents, and the routing evaluation notes (`TODO.md`). |
+## What's in the box
 
-## One skill, one command
-
-To avoid skill sprawl there is one skill, `ledgerdemain`, and one command, `ledgerdemain`,
-with a subcommand per tool (`ledgerdemain review ...`, `ledgerdemain route ...`). A new
-diagnostic is a new subcommand and a new section of the skill, never a new skill.
+- `review-ledger/`: records every code review (Claude Code's own, the PR review toolkit,
+  Greptile), with tokens, model, effort, findings, and whether each finding was real.
+  Divides one by the other. Arrives shortly, once it stops failing its own tests.
+- `jev-router/`: a hook that asks a classifier whether your prompt deserves the expensive
+  model, and sends the small stuff to a cheaper one. Whether it saves more than it costs
+  is the open question this repo exists to answer.
 
 ## Install
 
-`./install.sh` links the code into `~/.claude` (hooks, agents, skill) and the command into
-`~/.local/bin`. The live files in `~/.claude` are links into this repo, so edit here.
+```sh
+./install.sh
+```
 
-## Data stays out of the repo
+It symlinks everything into `~/.claude` and `~/.local/bin`. Edit the repo, not the links.
 
-- Review ledger database: `~/.claude/review-ledger/ledger.db`
-- Router log, on/off flag and the DeepSeek key: `~/.claude/jev-router/`
+## Rules it lives by
 
-Never commit a key, a database or a log (`.gitignore` covers them).
+- One skill, one command. A new diagnostic is a subcommand, not another skill to forget about.
+- Python standard library only. Nothing to install, nothing to break.
+- Keys, logs and databases stay in `~/.claude`, never in the repo.
+
+## Warranty
+
+None. See LICENSE (MIT). If it tells you your reviews are a waste of money, it might be
+right, or it might be one of the bugs it was built to count.
