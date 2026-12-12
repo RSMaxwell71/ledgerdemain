@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run one task in the current directory with Claude Code driven by DeepSeek V4.1 Flash.
+# Usage: deepseek-run <<< "task"     Prints the answer; exits non-zero on failure.
+# Only this child process talks to DeepSeek; the calling session keeps its own model.
+# Setup follows https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/
+set -euo pipefail
+
+key=${DEEPSEEK_API_KEY:-$(cat "$HOME/.claude/jev-router/deepseek.key" 2>/dev/null || true)}
+[ -n "$key" ] || { echo "deepseek-run: no key; set DEEPSEEK_API_KEY or write ~/.claude/jev-router/deepseek.key" >&2; exit 2; }
+task=$(cat)
+[ -n "$task" ] || { echo "deepseek-run: empty task" >&2; exit 2; }
+
+m=deepseek-flash  # every alias pinned to Flash: DeepSeek maps claude-opus names to the pricier deepseek-v4-pro (the API name of DeepSeek V4.1 Flash)
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic ANTHROPIC_AUTH_TOKEN="$key" \
+  ANTHROPIC_MODEL=$m ANTHROPIC_DEFAULT_OPUS_MODEL=$m ANTHROPIC_DEFAULT_SONNET_MODEL=$m \
+  ANTHROPIC_DEFAULT_HAIKU_MODEL=$m CLAUDE_CODE_SUBAGENT_MODEL=$m CLAUDE_CODE_EFFORT_LEVEL=max \
+  CLAUDE_CODE_MAX_RETRIES=2 JEV_ROUTER_CHILD=1  # the latter tells jev-router.py not to route again inside this child
+unset ANTHROPIC_API_KEY CLAUDECODE CLAUDE_CODE_ENTRYPOINT
+
+# shortcut: edits are allowed but shell commands are denied unless allowlisted in settings,
+# switch to bypassPermissions if DeepSeek should run tests itself
+exec timeout 1500 claude -p "$task" --model $m --permission-mode acceptEdits --no-session-persistence \
+  --strict-mcp-config  # skip the user's MCP servers: faster start, fewer tokens per call
