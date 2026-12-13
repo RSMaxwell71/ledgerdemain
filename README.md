@@ -25,7 +25,9 @@ It symlinks everything into `~/.claude` and `~/.local/bin`. Edit the repo, not t
 
 ## Rules it lives by
 
-- One skill, one command. A new diagnostic is a subcommand, not another skill to forget about.
+- One diagnostics skill, one command. A new diagnostic is a subcommand, not another skill to forget
+  about. The one exception is `review-sweep`, the review order the ledger's data picked:
+  /code-review max first, then only the reviewers nothing else fully overlapped.
 - Python standard library only. Nothing to install, nothing to break.
 - Keys, logs and databases stay in `~/.claude`, never in the repo.
 
