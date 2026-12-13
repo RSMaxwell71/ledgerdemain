@@ -1,0 +1,6 @@
+[Unit]
+Description=Weekly update of the review-sweep skill (third-party reviewer versions and changes)
+
+[Service]
+Type=oneshot
+ExecStart=%h/Projects/apps/ledgerdemain/systemd/review-sweep-update.sh

@@ -27,7 +27,9 @@ It symlinks everything into `~/.claude` and `~/.local/bin`. Edit the repo, not t
 
 - One diagnostics skill, one command. A new diagnostic is a subcommand, not another skill to forget
   about. The one exception is `review-sweep`, the review order the ledger's data picked:
-  /code-review max first, then only the reviewers nothing else fully overlapped.
+  /code-review max, then silent-failure-hunter, pr-test-analyzer, comment-analyzer and the
+  project's own reviewer. It is self-contained (copy `skills/review-sweep` anywhere) and a
+  weekly systemd timer (`systemd/`) records new third-party reviewer versions in it.
 - Python standard library only. Nothing to install, nothing to break.
 - Keys, logs and databases stay in `~/.claude`, never in the repo.
 
