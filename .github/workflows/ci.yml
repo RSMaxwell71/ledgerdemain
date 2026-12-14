@@ -1,0 +1,17 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Check every Python file compiles
+        run: python -m py_compile $(git ls-files '*.py')
+      - name: Run tests
+        run: python -m unittest discover -s review-ledger
