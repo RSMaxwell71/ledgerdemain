@@ -26,6 +26,8 @@ It symlinks everything into `~/.claude` and `~/.local/bin`. Edit the repo, not t
 ## Rules it lives by
 
 - One skill, one command. A new diagnostic is a subcommand, not another skill to forget about.
+  The review order it measured lives in its own repo:
+  [review-sweep](https://github.com/RSMaxwell71/review-sweep).
 - Python standard library only. Nothing to install, nothing to break.
 - Keys, logs and databases stay in `~/.claude`, never in the repo.
 
