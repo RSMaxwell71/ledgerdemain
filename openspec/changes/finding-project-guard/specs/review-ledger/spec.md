@@ -27,6 +27,14 @@ project recorded SHALL accept a finding from any project.
 - **WHEN** run 9's project is eruduin-RPG and the finding's project is RSMaxwell71/eruduin-RPG
 - **THEN** the finding is written
 
+#### Scenario: Names differ only in case
+- **WHEN** run 7's project is RSMaxwell71/eruduin-RPG and the finding's project is rsmaxwell71/Eruduin-rpg
+- **THEN** the finding is written
+
+#### Scenario: Same repository name under different owners
+- **WHEN** run 7's project is alice/eruduin-RPG and the finding's project is bob/eruduin-RPG
+- **THEN** it exits non-zero, names both projects, and the findings table is unchanged
+
 #### Scenario: Run with no project
 - **WHEN** run 5 has no project recorded
 - **THEN** `finding add --run 5` writes the finding from any folder
